@@ -1,222 +1,265 @@
-# Lecture 01: Forward Deployed Engineering + GenAI Foundations
+# 🚀 Lecture 01: FDE + GenAI Foundations
 
-**The lecture in one line:** an LLM is one part of a solution. The engineer's job is to find the real problem and build the system around the model.
+> [!IMPORTANT]
+> **The whole lecture in one line:** the LLM is only one part. Your job is to find the real problem and build the system around the model.
 
-1. [The FDE mindset](#1-the-fde-mindset)
-2. [Rules → Machine Learning](#2-rules--machine-learning)
-3. [Neural networks](#3-neural-networks)
-4. [Language models → GPT](#4-language-models--gpt)
-5. [Revision sheet](#5-revision-sheet)
+| Part | Question it answers | Read time |
+|---|---|---|
+| [🎯 1. FDE mindset](#-1-the-fde-mindset) | What is the job? | 4 min |
+| [⚙️ 2. Rules → ML](#️-2-rules--machine-learning) | How did machines start learning? | 4 min |
+| [🧠 3. Neural networks](#-3-neural-networks) | Who picks the features? | 2 min |
+| [💬 4. Language → GPT](#-4-language-models--gpt) | How did we get to ChatGPT? | 5 min |
+| [🔁 5. Revision](#-5-revision) | Do I remember it? | 3 min |
 
 ---
 
-## 1. The FDE mindset
+## 🎯 1. The FDE mindset
 
-**Running example:** an e-commerce company gets 50,000 support requests a day and says, "We want an AI chatbot."
+🛒 **The story:** an online store gets **50,000 support requests a day** and says, *"We want an AI chatbot."*
 
-> **A request is not a requirement.** "Chatbot" is a proposed solution.
-> The requirement: **resolve customer problems faster, without losing accuracy or trust.**
+| 🗣️ What they asked for | ✅ What they need |
+|---|---|
+| "An AI chatbot" | Solve customer problems **faster**, without losing **accuracy** or **trust** |
+
+> [!TIP]
+> 🪝 **Hook:** a request is a *guess at the solution*. A requirement is the *problem*.
 
 ### Three attempts
 
-| Attempt | How it works | Where it fails |
+```mermaid
+flowchart LR
+    A["1️⃣ Rules"] -- "too many phrasings" --> B["2️⃣ ML classifier"]
+    B -- "labels, but cannot act" --> C["3️⃣ General LLM"]
+    C -- "confident, can be wrong" --> D["✅ Engineered system"]
+```
+
+- **Rules:** `if "refund" → show policy`. Breaks on *"Mera parcel nahi aaya"*.
+- **Classifier:** says "this is a Refund". Cannot check eligibility or issue it.
+- **LLM:** says "30-day returns!" when the policy is **7 days**.
+
+### ⚠️ Two traps
+
+> [!WARNING]
+> **Trap 1: the LLM does not know your company.** No policy, orders or payments unless you give them.
+>
+> **Trap 2: saying is not doing.** *"Your order is cancelled"* cancels nothing.
+
+What a real cancellation looks like:
+
+```mermaid
+flowchart LR
+    A[Request] --> B[LLM picks action] --> C{App validates} --> D[API call] --> E[(DB update)] --> F[Confirmed reply]
+```
+
+Ask before shipping: Is the user allowed? What if the API fails? Wrong order ID? When does a human approve? Cost? Latency?
+
+### 👷 What is an FDE?
+
+> A software engineer who works **closely with a customer**, understands the real problem, builds around their real systems, and **takes it to production**.
+
+- **Forward** = close to one customer's problem
+- **Deployed** = placed where the problem is (more than "put on a server")
+
+**Workflow:** problem → current process → constraints → design → integrate → evaluate → production
+
+---
+
+## ⚙️ 2. Rules → Machine Learning
+
+### 🕰️ Timeline
+
+```mermaid
+flowchart LR
+    A["1950<br/>Turing: can machines think?"] --> B["1956<br/>Dartmouth: 'Artificial Intelligence'"] --> C["1960s<br/>ELIZA chatbot"]
+```
+
+- **Turing Test:** can a human judge tell machine from human, using only text?
+- **McCarthy** and others coined "AI" in the 1955 proposal for the 1956 workshop.
+- **Nesting:** AI ⊃ Machine Learning ⊃ Deep Learning. LLMs are only one kind of AI.
+
+### 📏 Rule-based (symbolic) AI
+
+Normal programs work when input, steps and output are clearly defined. Rule-based AI has three parts:
+
+| Part | Example |
+|---|---|
+| **Facts** | Damaged, delivered 3 days ago, returnable |
+| **Rules** | Damaged AND ≤ 7 days AND returnable → replace |
+| **Inference** | Apply the rules to the facts |
+
+**The hard part is not the rule.** It is turning *"I got this sometime last week, can I send it back?"* into facts.
+
+> [!NOTE]
+> 🤖 **ELIZA** turned *"I am X"* into *"Why are you X?"*. It felt understanding, but was templates. **Fluent ≠ correct.**
+
+### 📚 Machine learning
+
+Don't write the rules. **Show examples**, the way a child learns what a dog is.
+
+| Mode | You give | You get |
 |---|---|---|
-| 1. Rules | `if "refund" → show refund policy` | People phrase one question in endless ways ("Where is my order?", "Mera parcel nahi aaya") |
-| 2. ML classifier | Learns message → category | Knows it is a "Refund", but cannot check eligibility or issue it |
-| 3. General LLM | Understands and writes replies | Can be confidently wrong: says 30-day return when policy is 7 |
+| Normal programming | input + **rules** | output |
+| ML training | input + **right answers** | model |
+| ML use | new input + model | prediction |
 
-### Two traps with LLMs
+- 🏷️ **Supervised:** labelled examples (spam / not spam)
+- 🧩 **Unsupervised:** no labels, finds groups (delivery, payment, quality)
+- 🗑️ **Bad, biased or old data → bad model.** ML does not discover truth.
 
-**Trap 1: it does not know your company.** No policies, orders or payment records unless you provide them.
+### 🔑 Three words to get right
 
-```
-question + policy + order details + chat history → LLM → grounded answer
-```
+| Word | Plain meaning | Think of it as |
+|---|---|---|
+| **Model** | Maps input → output using learned parameters | The brain |
+| **Training** | Guess → score → adjust parameters → repeat | Studying |
+| **Inference** | Using the trained model (every LLM API call) | Taking the exam |
 
-**Trap 2: saying is not doing.** "Your order is cancelled" cancels nothing.
-
-```
-request → LLM picks action → app validates → API call → DB update → confirmed reply
-```
-
-Questions you must then answer: Is the user allowed? What if the API fails or the order ID is wrong? When does a human approve? What are the cost and latency?
-
-### What an FDE is
-
-> A software engineer who works **closely with a customer**, understands the real problem, builds a solution around their real systems, and **takes it to production**.
-
-- **Forward:** near one customer's problem, not building a general platform for many.
-- **Deployed:** placed where the problem is. It does not only mean "deployed to a server".
-
-**FDE workflow:** problem → current workflow → constraints → design → integrate → evaluate → production
+> [!CAUTION]
+> **A prompt does not train the model.** It changes this answer, not the parameters.
 
 ---
 
-## 2. Rules → Machine Learning
+## 🧠 3. Neural networks
 
-### Origins
-| When | What |
-|---|---|
-| 1950 | Alan Turing asks "Can machines think?" The **Turing Test**: can a human judge tell machine from human by text? |
-| 1956 | Dartmouth workshop. The term **Artificial Intelligence** (McCarthy; proposed 1955) |
-| 1960s | **ELIZA**, an early chatbot |
+**The pain:** in classic ML, humans hand-picked what to look at (edges, keywords, word counts). This is **feature engineering**: slow, misses patterns, rarely transfers.
 
-**Nesting:** AI ⊃ Machine Learning ⊃ Deep Learning. LLMs are one kind of AI, not all of it.
+### One neuron: is this ticket urgent?
 
-**Normal programs** work when input, steps and expected output are all clearly defined. Human intelligence is not like that.
-
-### Rule-based (symbolic) AI
-Humans write the knowledge. Three parts:
-
-- **Facts:** order is damaged, delivered 3 days ago, returnable
-- **Rules:** if damaged AND within 7 days AND returnable → replacement
-- **Inference:** apply rules to facts
-
-**The hard part is not the rule.** It is turning "I got this sometime last week, can I send it back?" into facts.
-
-**ELIZA's lesson:** it turned "I am X" into "Why are you X?". It felt understanding but was templates. **Fluent ≠ correct.**
-
-### Machine learning
-Instead of writing rules, give examples (how you learn what a dog is).
-
-```
-Programming:  input + rules          → output
-ML training:  inputs + right answers → model
-ML use:       new input + model      → prediction
+```mermaid
+flowchart LR
+    x1["says 'urgent'"] -- w1 --> S(("weighted<br/>sum"))
+    x2["payment failed"] -- w2 --> S
+    x3["contacted often"] -- w3 --> S
+    x4["locked out"] -- w4 --> S
+    S --> A[activation] --> O["urgent?"]
 ```
 
-- **Supervised:** examples have labels (spam / not spam)
-- **Unsupervised:** no labels, the system finds groups (delivery, payment, quality)
-- **Caveat:** bad, biased or old data gives a bad model. ML does not discover truth.
+`z = x1·w1 + x2·w2 + x3·w3 + x4·w4`
 
-### Three words to get right
-| Word | Meaning |
-|---|---|
-| **Model** | Maps input → output using learned parameters |
-| **Training** | Examples → outputs → score → adjust parameters → repeat |
-| **Inference** | Using the trained model. Every LLM API call is this |
-
-> **A prompt does not train the model.** It affects the current response; the parameters stay the same.
-
----
-
-## 3. Neural networks
-
-**Problem with classic ML:** humans had to hand-pick the features (edges, keywords, word counts). This is **feature engineering**. It is slow, misses patterns and does not transfer between tasks.
-
-**A neuron:** is this support ticket urgent?
-
-```
-x1 = says "urgent"      x2 = payment failed
-x3 = contacted often    x4 = locked out
-
-z = x1·w1 + x2·w2 + x3·w3 + x4·w4  →  activation  →  output
-```
-
-**Weight = how much an input matters.** Training learns the weights.
+> [!TIP]
+> 🪝 **Weight = how much an input matters.** Training finds the weights.
 
 - **Network:** input layer → hidden layers → output layer
-- **Representation learning:** the network works out useful features itself. This is deep learning's big strength.
-- **CNNs:** images (faces, objects, self-driving)
-- **RNNs / LSTMs:** text and sequences
+- ⭐ **Representation learning:** the network works out useful features itself
+- 🖼️ **CNNs** for images · 📝 **RNNs / LSTMs** for text
 
 ---
 
-## 4. Language models → GPT
+## 💬 4. Language models → GPT
 
-### Why language is hard
+### 😵 Why language is hard
+
 | Problem | Example |
 |---|---|
-| Same word, different meaning | river **bank** / money **bank** |
-| Different words, same meaning | "Where is my order?" / "Track my package" |
+| Same word, new meaning | river **bank** / money **bank** |
+| New words, same meaning | "Where is my order?" / "Track my package" |
 | Word order | dog chased man / man chased dog |
-| Negation and sarcasm | "did **not** receive" / "Amazing service, 3 weeks late" |
+| Negation, sarcasm | "did **not** receive" / "Amazing service, 3 weeks late" |
 | References | "laptop on the table because **it** was heavy" |
+| Endless new sentences | memorising cannot work |
 
-Also, language is **productive**: new sentences appear constantly, so memorising fails.
+**Language model:** guesses what text is likely next, from context.
 
-**Language model:** estimates what text is likely next, given the context.
+### 🪜 The ladder: each step fixes the one before
 
-### The ladder (each step fixes the one before)
+#### Step 1: N-grams (count words)
 
-**① N-grams: count words**
-Text: "I like machine learning. I like Java programming. Students like machine learning."
-`P(machine | like) = 2/3`, `P(Java | like) = 1/3`
+*"I like machine learning. I like Java programming. Students like machine learning."*
 
-- Unigram, bigram, trigram = 1, 2, 3 words
-- A bigram predicts from 1 previous word, a trigram from 2
-- ❌ Very short context
-- ❌ **Sparsity:** most word sequences never appear in the data
-- ❌ No idea that "buyer" ≈ "customer"
+After **like**: `machine` = 2/3, `Java` = 1/3
 
-**② RNNs: read one word at a time**
-Each word updates a running memory (state).
+- Unigram, bigram, trigram = 1, 2, 3 words. A trigram model predicts from the previous 2.
+- ❌ Tiny context
+- ❌ **Sparsity:** most word sequences are never seen
+- ❌ Cannot tell that "buyer" ≈ "customer"
+
+#### Step 2: RNNs (read in order)
+
+Reads one word at a time and updates a running memory.
 
 - ✅ Keeps word order
-- ❌ **Information bottleneck:** everything is squeezed into that state, so early details fade
-- ❌ **Long-range dependencies:** "The laptop that … [many words] … was damaged"
+- ❌ **Bottleneck:** everything squeezed into one memory, early details fade
+- ❌ **Long-range dependency:** *"The laptop that … (many words) … was damaged"*
 
-**③ Attention: look at what is relevant**
-Each word asks: *which other words help me right now?*
+#### Step 3: Attention (look at what matters)
 
-"The animal did not cross the street because **it** was tired."
-`it` → animal (high), tired (high), street (low)
+Each word asks: **"Which other words help me right now?"**
 
-These patterns are **learned**, not hand-written rules.
+*"The animal did not cross the street because **it** was tired."*
 
-**④ Transformers** (2017, *Attention Is All You Need*)
-Attention is the core mechanism. This is the base of modern LLMs: ChatGPT, Gemini, Grok.
-
-> **Attention does not give** truth, current information, private data or the ability to act.
-
-### GPT
-| Letter | Meaning |
+| "it" looks at | Relevance |
 |---|---|
-| **G**enerative | Creates output by **predicting the next token, again and again** |
-| **P**re-trained | Trained on huge data first, then reused for many tasks |
-| **T**ransformer | The architecture (decoder-style) |
+| animal | 🟩🟩🟩 high |
+| tired | 🟩🟩🟩 high |
+| street | 🟩 low |
+
+These patterns are **learned**, not hand-written.
+
+#### Step 4: Transformers (2017, *Attention Is All You Need*)
+
+Attention becomes the core. This powers ChatGPT, Gemini, Grok.
+
+> [!WARNING]
+> **Attention does not give** truth, fresh information, private data or the power to act.
+
+### ✨ GPT
+
+| | Stands for | Meaning |
+|---|---|---|
+| **G** | Generative | Predicts the **next token, again and again** |
+| **P** | Pre-trained | Learned from huge data first, reused for many tasks |
+| **T** | Transformer | The architecture (decoder-style) |
 
 ChatGPT launched in late 2022.
 
 ---
 
-## 5. Revision sheet
+## 🔁 5. Revision
 
-### Memory chain
-**Rules → ML → Deep Learning → N-grams → RNN → Attention → Transformer → GPT**
+### 🧵 The memory chain
 
-| Step | Remember it as | Limit |
+| Step | Remember it as | Its limit |
 |---|---|---|
-| Rules | Humans write it | Too many variations |
-| ML | Learns from examples | Humans pick features |
-| Deep learning | Learns the features | Language needs context |
-| N-grams | Counts words | Short memory, sparsity |
-| RNN | Reads in order | Forgets far-back words |
-| Transformer | Attends to what matters | Still not truth or action |
+| 📏 Rules | Humans write it | Too many variations |
+| 📚 ML | Learns from examples | Humans pick features |
+| 🧠 Deep learning | Learns the features | Language needs context |
+| 🔢 N-grams | Counts words | Short memory, sparsity |
+| 🔄 RNN | Reads in order | Forgets far-back words |
+| ⚡ Transformer | Attends to what matters | Still not truth or action |
 
-### The production system
+### 🏗️ The production system
+
+```mermaid
+flowchart TD
+    C[Customer] --> A[Application] --> L[LLM]
+    K[Company knowledge] --> A
+    D[Customer data] --> A
+    P[Business APIs] <--> A
+    V[Validation + security] --> A
+    H[Human oversight] --> A
 ```
-Customer → Application → LLM
-                          + company knowledge   + customer data
-                          + business APIs       + validation rules
-                          + security            + human oversight
-```
 
-### Five lines to keep
-1. Find the requirement behind the request.
-2. Fluent is not the same as correct.
-3. Generating text is not performing an action.
-4. A prompt is not training.
-5. The LLM is a component, not the product.
+### 📌 Five lines to keep
 
-### Test yourself (answer before opening)
+1. Find the **requirement** behind the request.
+2. **Fluent** is not correct.
+3. **Saying** is not doing.
+4. A **prompt** is not training.
+5. The LLM is a **component**, not the product.
 
-<details><summary>Why did the ML classifier not solve support?</summary>It only labels the message. It cannot check, decide or act.</details>
+### 🧪 Test yourself
 
-<details><summary>Training vs inference?</summary>Training changes parameters. Inference uses them.</details>
+Say the answer out loud, then click.
 
-<details><summary>What problem did attention solve?</summary>Connecting distant, relevant words, which RNNs lost in their compressed state.</details>
+<details><summary><b>Q1.</b> Why did the ML classifier not solve support?</summary><br>It only labels the message. It cannot check, decide or act.</details>
 
-<details><summary>What does GPT stand for?</summary>Generative Pre-trained Transformer.</details>
+<details><summary><b>Q2.</b> Training vs inference?</summary><br>Training changes parameters. Inference uses them.</details>
 
-<details><summary>A bot says "refund done". What must be true?</summary>The app validated the request, the API ran, the database updated and the result was confirmed.</details>
+<details><summary><b>Q3.</b> What problem did attention solve?</summary><br>Connecting distant, relevant words that RNNs lost in their compressed memory.</details>
+
+<details><summary><b>Q4.</b> What does GPT stand for?</summary><br>Generative Pre-trained Transformer.</details>
+
+<details><summary><b>Q5.</b> A bot says "refund done". What must be true?</summary><br>The app validated the request, the API ran, the database updated and the result was confirmed.</details>
+
+> [!TIP]
+> 📅 **Spaced repetition:** retake this test tomorrow, in 3 days and in 7 days.
