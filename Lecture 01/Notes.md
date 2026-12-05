@@ -106,6 +106,21 @@ Don't write the rules. **Show examples**, the way a child learns what a dog is.
 - 🧩 **Unsupervised:** no labels, finds groups (delivery, payment, quality)
 - 🗑️ **Bad, biased or old data → bad model.** ML does not discover truth.
 
+### 🆚 Supervised vs unsupervised vs reinforcement
+
+| | Supervised | Unsupervised | Reinforcement |
+|---|---|---|---|
+| **You give** | Labelled data (has answers) | Unlabelled data (no answers) | An environment + rewards |
+| **It learns** | To predict the label | Groups and structure | Actions that earn the most reward |
+| **Example** | spam / not spam | cluster 1M support messages | game-playing bot |
+
+- **Supervised has two jobs:** **classification** predicts a category (will cancel: yes/no); **regression** predicts a number (house price).
+- **Unsupervised does not classify.** Clustering makes unnamed groups and a human names them. It also does anomaly detection and compression.
+- **Reinforcement** *(beyond the lecture)*: the reward says how good the result was, not what the right action was. **RLHF** uses human rankings to tune chat models.
+
+> [!TIP]
+> 🪝 **Hook:** supervised = answer key · unsupervised = sorting a messy drawer · reinforcement = training a dog with treats.
+
 ### 🔑 Three words to get right
 
 | Word | Plain meaning | Think of it as |
