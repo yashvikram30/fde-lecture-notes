@@ -114,6 +114,14 @@ Semantic search, recommendation, clustering, classification, ranking, and retrie
 
 </details>
 
+### Q15. A 13B-parameter model has 13 billion dimensions, right?
+
+<details><summary>👀 Check answer</summary>
+
+No. Parameters are all the learned weights. The embedding dimension is how many numbers represent one token, usually 768 to 12,288. The embedding table is one part of the parameters (vocabulary × dimension); the rest are attention and feed-forward layers. The dimension count is a design choice, and what each dimension means is learned, not predefined.
+
+</details>
+
 ## 🧩 Scenario
 
 Your help-centre search misses "cancel my plan" when the article says "end your subscription". How do you fix it, and what do you check?

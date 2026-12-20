@@ -154,6 +154,23 @@ Usually **no**. Don't expect "dimension 1 = royalty". A concept is spread over m
 
 These hidden, learned factors are called **latent** (hidden, not specified by hand), hence **latent space**.
 
+## 🔍 12b. Parameters are not dimensions
+
+> [!WARNING]
+> A common mix-up: "a 13B model has 13 billion dimensions." **No.**
+
+| Term | Meaning | Typical size |
+|---|---|---|
+| **Parameters** | Every learned weight in the model | Billions (13B) |
+| **Embedding dimension** | Numbers in **one token's** vector | 768 to 12,288 |
+| **Vocabulary** | Number of distinct tokens | About 30,000 to 200,000 |
+
+- The embedding table is **one block** of the parameters. Its size is `vocabulary × dimension`, for example 50,000 × 4,096 ≈ 200 million weights.
+- The other billions of parameters are the attention and feed-forward layers.
+- A token is **not** compared with every other token while its embedding is made. Training moves related tokens close together. Similarity is measured **afterwards** with cosine or distance.
+- The dimension count is chosen by the designers. What each dimension **means** is not: it is learned and hidden (latent).
+- LLMs embed **tokens** (word pieces), not whole words.
+
 ## ⚙️ 13. Why this helps a neural network
 
 To finish "The king lives in the ...", the answer is like the one for queen. If `king ≈ queen`, what the network learned for one **carries over** to the other. Similar inputs should produce similar behaviour.
