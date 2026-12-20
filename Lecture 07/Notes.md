@@ -171,6 +171,22 @@ These hidden, learned factors are called **latent** (hidden, not specified by ha
 - The dimension count is chosen by the designers. What each dimension **means** is not: it is learned and hidden (latent).
 - LLMs embed **tokens** (word pieces), not whole words.
 
+### What parameters are
+
+**Parameters** (also called **weights**) are **all the numbers a model learns**. Training adjusts them to lower the loss. A "13B" model has 13 billion of them.
+
+| Part of the model | What its parameters do |
+|---|---|
+| **Embedding table** | Hold each token's vector (`vocabulary × dimension`) |
+| **Attention layers** | Decide which tokens in the context matter to each other |
+| **Feed-forward layers** | Transform each token's representation |
+| **Output layer** | Turn the final vector into next-token probabilities |
+
+Embeddings **are** parameters, but only a small share. Most sit in the attention and feed-forward layers.
+
+> [!TIP]
+> **Mixing desk analogy:** parameters are all the dials on the desk. One token's embedding is one row of dials. The dimension is how many dials are in that row.
+
 ## ⚙️ 13. Why this helps a neural network
 
 To finish "The king lives in the ...", the answer is like the one for queen. If `king ≈ queen`, what the network learned for one **carries over** to the other. Similar inputs should produce similar behaviour.
