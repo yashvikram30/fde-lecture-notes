@@ -1,0 +1,2 @@
+# Standard library only (no third-party packages required).
+# To swap in a real embedding API, install e.g. `openai`.
