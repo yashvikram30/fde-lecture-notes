@@ -1,0 +1,18 @@
+[
+  {
+    "source": "refund_policy.pdf",
+    "text": "Customers can request a full refund for electronics within 14 days of delivery if the item is unused and in original packaging. For clothing and apparel items, the refund and return window is strictly 3 days from delivery. Opened software and digital gift cards are non-refundable."
+  },
+  {
+    "source": "payment_policy.pdf",
+    "text": "Approved refunds are returned to the original payment method within 5 to 7 business days. UPI and wallet refunds usually settle within 24 hours. If a payment fails but money is deducted, banks automatically reverse it within 3 to 5 business days."
+  },
+  {
+    "source": "shipping_policy.pdf",
+    "text": "Standard shipping is free on orders above 999 rupees and takes 4 to 6 business days. Express delivery takes 1 to 2 business days for an extra 149 rupees. Customers receive a live tracking link via SMS and email once the order ships."
+  },
+  {
+    "source": "orders_policy.pdf",
+    "text": "Orders can be cancelled before they are dispatched from the warehouse. Once shipped, cancellation is not possible and customers must follow the return process after delivery. Address changes are only allowed within 2 hours of placing the order."
+  }
+]

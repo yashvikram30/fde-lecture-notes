@@ -1,0 +1,6 @@
+# Standard library only (no API key required).
+# For the real OpenAI + Pinecone version:
+# openai
+# pinecone
+# pypdf
+# tiktoken
