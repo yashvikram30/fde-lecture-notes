@@ -42,6 +42,38 @@ Keep it in an environment variable or secret manager, on the server only, and ne
 
 </details>
 
+### Q6. What is in an LLM API response besides the answer?
+
+<details><summary>👀 Check answer</summary>
+
+Metadata: response id, model, status and **token usage**. The text goes to the user; the metadata helps you track cost, speed and problems.
+
+</details>
+
+### Q7. Why are tokens an engineering concern and not only a billing detail?
+
+<details><summary>👀 Check answer</summary>
+
+Tokens drive **cost** (billed per token), **latency** (more tokens, slower), and **context size** (input plus output must fit the window). Long histories and big documents raise all three.
+
+</details>
+
+### Q8. Why use a library instead of calling the HTTP API yourself?
+
+<details><summary>👀 Check answer</summary>
+
+For a tiny app you could call HTTP directly. A library handles messages, memory, streaming, tools and several providers, and avoids being tied to one provider's format.
+
+</details>
+
+### Q9. Why is mixing "summarize this" and the customer's text in one message a problem?
+
+<details><summary>👀 Check answer</summary>
+
+Instructions and data look the same to the model, so text in the data can act like an instruction (prompt injection). Putting your rules in the system role separates them, although it is not a full security measure.
+
+</details>
+
 ---
 
 [📖 Back to the notes](../Notes.md)

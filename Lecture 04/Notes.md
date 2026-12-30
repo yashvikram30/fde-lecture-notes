@@ -24,10 +24,19 @@ So the **app saves the conversation** and sends the relevant part again each tim
 | **User** | The person asking | "My food hasn't arrived." |
 | **Assistant** | The model's earlier replies | "Sorry! Wait, or get a refund?" |
 
-A good system prompt defines four things: **role, task, behaviour, constraints**.
+**Why a separate system role?** If you paste "stay professional, only answer food questions" onto every user message, **your instructions and the user's words are mixed**. The system role gives them different jobs: rules vs request.
+
+A good system prompt defines four things:
+
+| Part | Example |
+|---|---|
+| **Role** | "You are a support agent for a food-delivery app" |
+| **Task** | "Help with order problems" |
+| **Behaviour** | "Be polite, ask one question at a time" |
+| **Constraints** | "Never invent order details. Refuse unrelated topics" |
 
 > [!WARNING]
-> A system prompt **guides**, it does not guarantee. Real rules need app logic, permissions, validation and guardrails.
+> A system prompt **guides**, it does not guarantee. The model is probabilistic. Real rules need **app logic, permissions, input and output validation, structured outputs, tools, guardrails and external checks**.
 
 ## 📄 3. Context window
 
@@ -89,7 +98,21 @@ flowchart LR
 
 The app remembered. The model did not.
 
-Same question, different context, different answer: "Explain Docker" gets an analogy for a beginner and namespaces for a backend engineer.
+**Illusion of memory:** yesterday you said "I teach Java". Today you ask "What do I teach?" and it answers "Java". It feels like the model remembered you. Really the **app stored it, fetched it and added it to today's context**.
+
+### Why context changes the answer
+
+The model works out: **P(next token | everything it was sent)**. Change the context and you change the odds, so you change the answer.
+
+| Context | "Explain Docker" gets |
+|---|---|
+| "The user is a complete beginner. Use an analogy." | Shipping containers, no jargon |
+| "The user is a backend engineer." | Namespaces, images, isolation |
+
+The question and the model are the same. **Only the context changed.**
+
+> [!NOTE]
+> A bigger window is not a reason to fill it. Handing someone hundreds of thousands of pages to answer "what did Rohit say about Java?" does not help. Aim for the **right** context, not the **maximum** context.
 
 ## ⚡ 6. Streaming
 
@@ -103,7 +126,13 @@ It **feels** faster. The model does not generate any faster.
 
 A hallucination is a **confident, fluent answer that is false**.
 
-**Why:** the model predicts a *likely* next token. It does not check facts.
+**Why:** the model predicts a *likely* next token. It does not check facts. "X beat Y in the final by Z runs" is a normal sentence pattern, so it can write one about a 2038 World Cup that has not happened.
+
+| Fluent | Grammatical | Detailed | Confident | **True** |
+|---|---|---|---|---|
+| ✅ | ✅ | ✅ | ✅ | ❓ separate question |
+
+**Why it sounds sure:** even "The answer is definitely..." is just generated text. Confident wording is not evidence of confident knowledge.
 
 **When it happens more:**
 
@@ -111,10 +140,25 @@ A hallucination is a **confident, fluent answer that is false**.
 - Outdated knowledge
 - Misleading question (it accepts a false premise)
 
-**How to reduce it:** RAG, search, tools, validation, evaluations, guardrails. None of them make it zero.
+> [!WARNING]
+> The dangerous kind is **coherent fabrication**, not nonsense. "Java was created in 1992 by James Gosling at IBM" is mostly right and has one wrong detail, so people believe it.
+
+**A test you can run:** ask about a made-up thing as if it were real ("Explain Aditya Tandon's 2018 Law of Constant-Time Sorting"). A weak model invents a definition, history and examples. A better one says it cannot verify it. Reliability must be **engineered and evaluated**, not assumed.
+
+**How to reduce it:** RAG, search, tools, structured outputs, validation, evaluations, guardrails. None of them make it zero.
 
 > [!CAUTION]
 > Sounding sure is not the same as being right.
+
+## 🏗️ 8. A real app is more than user to LLM
+
+```mermaid
+flowchart LR
+    U[User] --> A[App logic] --> S[System instructions] --> H[History and context management]
+    H --> M[Memory, retrieval, tools] --> L[LLM] --> V[Validation] --> R[Response]
+```
+
+The LLM is **one component**. The rest is engineering.
 
 ## 📌 Five lines to keep
 

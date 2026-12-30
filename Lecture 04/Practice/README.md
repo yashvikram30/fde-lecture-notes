@@ -58,6 +58,38 @@ They predict likely text without verifying it. Reduce it by grounding answers wi
 
 </details>
 
+### Q8. Why use a system role instead of adding rules to every user message?
+
+<details><summary>👀 Check answer</summary>
+
+The system role separates your standing rules from the user's input, so they play different parts. It is still not a security guarantee: back it with validation, permissions and guardrails.
+
+</details>
+
+### Q9. The user said "I teach Java" yesterday and today the bot knows. Did the model remember?
+
+<details><summary>👀 Check answer</summary>
+
+No. The app stored the fact, fetched it and added it to today's context. The model has no memory between calls.
+
+</details>
+
+### Q10. Same question, same model, different answers. Why?
+
+<details><summary>👀 Check answer</summary>
+
+The model generates the next token given the whole context. Different system prompt, history or retrieved text means a different distribution, so different output. Nothing was retrained.
+
+</details>
+
+### Q11. The model says "I'm certain..." about a false fact. Why does it sound sure?
+
+<details><summary>👀 Check answer</summary>
+
+Confident wording is just more generated text, not a measure of knowledge. Fluency and truth are separate, so check with sources, tools or validation.
+
+</details>
+
 ---
 
 [📖 Back to the notes](../Notes.md)

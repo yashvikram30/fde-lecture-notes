@@ -58,6 +58,46 @@ It may add extra text or use wrong values. Structured output or tool schemas hol
 
 </details>
 
+### Q8. Explain "tool = capability + permission".
+
+<details><summary>👀 Check answer</summary>
+
+Exposing a function gives the model the ability to **change something**. A "run any shell command" tool can reach files, secrets and the network, so start with narrow tools (read, write, list) and limit where they act.
+
+</details>
+
+### Q9. The model asks for `../../secret.txt`. What do you do?
+
+<details><summary>👀 Check answer</summary>
+
+Resolve the path against the workspace and reject it if it is outside (path traversal check). The model proposes, the code enforces.
+
+</details>
+
+### Q10. How many model calls does one tool-using request take?
+
+<details><summary>👀 Check answer</summary>
+
+At least two: one where the model asks for the tool, and one after the result returns. Multi-step tasks take more, in a loop of think, act, observe.
+
+</details>
+
+### Q11. Why does a tool's description matter?
+
+<details><summary>👀 Check answer</summary>
+
+The model chooses tools only from name, description and parameters. A vague or wrong description leads to the wrong tool or wrong arguments.
+
+</details>
+
+### Q12. When do you require human approval?
+
+<details><summary>👀 Check answer</summary>
+
+For tools with serious or irreversible effects: payments and refunds, deletions, security changes. The agent pauses and a person approves or rejects.
+
+</details>
+
 ---
 
 [📖 Back to the notes](../Notes.md)
